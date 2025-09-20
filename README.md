@@ -1,0 +1,2 @@
+# ms-hexagonal-boilerplate
+.
