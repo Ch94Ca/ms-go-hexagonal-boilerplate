@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  ms-go-hexagonal-boilerplate-db:
+    image: postgres:14
+    container_name: ms-go-hexagonal-boilerplate-db
+    environment:
+      POSTGRES_DB: ms-go-hexagonal-boilerplate
+      POSTGRES_USER: ms-go-hexagonal-boilerplate_usr
+      POSTGRES_PASSWORD: devpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - ms-go-hexagonal-boilerplate_data:/var/lib/postgresql/data
+    networks:
+      - ms-go-hexagonal-boilerplate-network
+
+volumes:
+  ms-go-hexagonal-boilerplate_data:
+
+networks:
+  ms-go-hexagonal-boilerplate-network:
+    external: true

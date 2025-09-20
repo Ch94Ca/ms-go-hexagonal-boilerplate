@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  ms-go-hexagonal-boilerplate-api:
+    build:
+      context: .
+      dockerfile: ./docker/dockerfiles/Dockerfile.api
+    container_name: ms-go-hexagonal-boilerplate-api
+    environment:
+      DB_HOST: ms-go-hexagonal-boilerplate-db
+      DB_USER: ms-go-hexagonal-boilerplate_usr
+      DB_PASSWORD: devpass
+      DB_NAME: ms-go-hexagonal-boilerplate
+      DB_PORT: 5432
+    ports:
+      - "8080:8080"
+    restart: always
+    networks:
+      - ms-go-hexagonal-boilerplate-network
+
+networks:
+  ms-go-hexagonal-boilerplate-network:
+    external: true
